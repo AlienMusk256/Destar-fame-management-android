@@ -16,14 +16,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-private val Green = Color(0xFF087A3D)
-private val Black = Color(0xFF101713)
-private val Page = Color(0xFFF4F7F4)
+private val DestarGreen = Color(0xFF087A3D)
+private val DestarBlack = Color(0xFF101713)
+private val DestarBackground = Color(0xFFF4F7F4)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent { DestarApp() }
+        setContent {
+            DestarApp()
+        }
     }
 }
 
@@ -33,23 +35,32 @@ fun DestarApp() {
 
     MaterialTheme {
         Scaffold(
-            containerColor = Page,
+            containerColor = DestarBackground,
             bottomBar = {
                 NavigationBar(
                     containerColor = Color.White
                 ) {
-                    listOf("Home", "Learn", "Community", "Profile")
-                        .forEach { item ->
-                            NavigationBarItem(
-                                selected = selected == item,
-                                onClick = { selected = item },
-                                icon = { Text(item.take(1)) },
-                                label = { Text(item) }
-                            )
-                        }
+                    listOf(
+                        "Home",
+                        "Learn",
+                        "Community",
+                        "Profile"
+                    ).forEach { page ->
+                        NavigationBarItem(
+                            selected = selected == page,
+                            onClick = { selected = page },
+                            icon = {
+                                Text(page.take(1))
+                            },
+                            label = {
+                                Text(page)
+                            }
+                        )
+                    }
                 }
             }
         ) { padding ->
+
             LazyColumn(
                 modifier = Modifier
                     .fillMaxSize()
@@ -57,30 +68,36 @@ fun DestarApp() {
                     .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
+
                 item {
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
                             .background(
-                                Green,
+                                DestarGreen,
                                 RoundedCornerShape(20.dp)
                             )
                             .padding(22.dp)
                     ) {
                         Text(
-                            "DESTAR FAME",
+                            text = "DESTAR FAME",
                             color = Color.White,
                             fontSize = 27.sp,
                             fontWeight = FontWeight.Bold
                         )
+
                         Text(
-                            "MANAGEMENT",
+                            text = "MANAGEMENT",
                             color = Color.White,
                             fontSize = 19.sp
                         )
-                        Spacer(Modifier.height(12.dp))
+
+                        Spacer(
+                            modifier = Modifier.height(12.dp)
+                        )
+
                         Text(
-                            "CONNECT • LEARN • CREATE • GROW",
+                            text = "CONNECT • LEARN • CREATE • GROW",
                             color = Color.White
                         )
                     }
@@ -88,27 +105,29 @@ fun DestarApp() {
 
                 item {
                     Text(
-                        "Welcome to DESTAR",
+                        text = "Welcome to DESTAR",
                         fontSize = 23.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Black
+                        color = DestarBlack
                     )
+
                     Text(
-                        "Your platform for education, technology and community.",
+                        text = "Your platform for education, technology and community.",
                         color = Color.DarkGray
                     )
                 }
 
                 item {
                     Text(
-                        selected,
+                        text = selected,
                         fontSize = 21.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Green
+                        color = DestarGreen
                     )
                 }
 
                 val sections = when (selected) {
+
                     "Home" -> listOf(
                         "Education" to "Explore learning opportunities worldwide.",
                         "Community" to "Connect with fellow students.",
@@ -139,6 +158,7 @@ fun DestarApp() {
                 }
 
                 items(sections) { section ->
+
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         colors = CardDefaults.cardColors(
@@ -150,15 +170,19 @@ fun DestarApp() {
                             modifier = Modifier.padding(18.dp)
                         ) {
                             Text(
-                                section.first,
+                                text = section.first,
                                 fontSize = 19.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = Green
+                                color = DestarGreen
                             )
-                            Spacer(Modifier.height(7.dp))
+
+                            Spacer(
+                                modifier = Modifier.height(7.dp)
+                            )
+
                             Text(
-                                section.second,
-                                color = Black
+                                text = section.second,
+                                color = DestarBlack
                             )
                         }
                     }
@@ -166,8 +190,8 @@ fun DestarApp() {
 
                 item {
                     Text(
-                        "DESTAR FAME MANAGEMENT © 2026",
-                        color = Green,
+                        text = "DESTAR FAME MANAGEMENT © 2026",
+                        color = DestarGreen,
                         fontSize = 13.sp
                     )
                 }
